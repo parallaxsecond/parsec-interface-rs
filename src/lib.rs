@@ -104,6 +104,8 @@
 //!#     }
 //!# }
 //!# let mut stream = MockWrite { buffer: Vec::new() };
+//!# #[cfg(feature = "psa-crypto")]
+//!# {
 //!use parsec_interface::operations::{Convert, NativeResult, psa_generate_key::Result};
 //!use parsec_interface::requests::{ProviderId, Opcode, BodyType, Response, ResponseStatus};
 //!use parsec_interface::requests::response::ResponseHeader;
@@ -124,6 +126,7 @@
 //!};
 //!// stream is a Write object
 //!response.write_to_stream(&mut stream).unwrap();
+//!# }
 //!```
 //!
 //! ## For the Parsec Rust clients
@@ -206,6 +209,8 @@
 //!#         0x0, 0x0, 0x0, 0x0
 //!#     ]
 //!# };
+//!# #[cfg(feature = "psa-crypto")]
+//!# {
 //!use parsec_interface::operations::{Convert, NativeResult};
 //!use parsec_interface::requests::Response;
 //!use parsec_interface::operations_protobuf::ProtobufConverter;
@@ -216,6 +221,7 @@
 //!let result: NativeResult = converter
 //!                           .body_to_result(response.body, response.header.opcode)
 //!                           .unwrap();
+//!# }
 //!```
 //!
 //! See the [Parsec Test client](https://github.com/parallaxsecond/parsec-client-test) as an example

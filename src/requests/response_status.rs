@@ -351,8 +351,10 @@ impl From<std::convert::Infallible> for ResponseStatus {
     }
 }
 
+#[cfg(feature = "psa-crypto")]
 use psa_crypto::types::status::Error;
 
+#[cfg(feature = "psa-crypto")]
 impl From<Error> for ResponseStatus {
     fn from(err: Error) -> ResponseStatus {
         match err {
